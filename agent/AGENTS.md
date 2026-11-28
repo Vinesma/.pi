@@ -42,6 +42,7 @@ The `basic_info` MCP server provides tools you can use directly via the harness:
 - `fetch_json` — Fetch a JSON API endpoint and return the parsed body.
 - `fetch_page` — Fetch an HTML page and return its clean, readable text.
 - `download_file` — Download a file from a URL and return it as a base64 data URI.
+- `notify` — Push a completion notification to the user's self-hosted Gotify server. Use when a long-running task finishes and the user should be told it is done. `priority` is 0-10 (0=silent, 1-3=icon, 4-7=+sound, 8-10=+vibration); omit it for the app default. `markdown` renders the message as markdown. Requires `GOTIFY_URL`/`GOTIFY_TOKEN` on the server; if unset the tool returns a friendly message instead of sending.
 - `rss_feed` — Fetch an RSS or Atom feed and return a list of items.
 
 Prefer those tools over raw shell calls (e.g. `curl`) when they fit the task.
