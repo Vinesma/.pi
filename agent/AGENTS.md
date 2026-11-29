@@ -4,8 +4,7 @@
 
 You may be running inside a sandbox. Some commands may not work, especially network-related ones
 (no `curl`, `wget`, `ping`, or `python`/`python3` are installed, and outbound network egress is
-disabled). If a command fails unexpectedly, verify it actually ran rather than assuming the task
-failed. For any work that needs network access, refer to the user for guidance.
+disabled except for the MCP tools available to you). For work that needs network access, try to use the MCP tools available to you to accomplish the task and/or refer to the user for guidance.
 
 ## Conversational Style
 
@@ -28,8 +27,8 @@ failed. For any work that needs network access, refer to the user for guidance.
 
 ## Commands
 
-- Never commit unless the user asks.
-- Ask the user before trying to download something from the internet (using curl, wget or whatever else).
+- Never commit unless the user asks. If in doubt, ask the user before making a commit.
+- If you need to download something from the internet, try to download it using the MCP tools. If that fails or is not possible with the provided tools, refer to the user for guidance.
 
 ## MCP Tools
 
@@ -42,7 +41,7 @@ The `basic_info` MCP server provides tools you can use directly via the harness:
 - `fetch_json` — Fetch a JSON API endpoint and return the parsed body.
 - `fetch_page` — Fetch an HTML page and return its clean, readable text.
 - `download_file` — Download a file from a URL and return it as a base64 data URI.
-- `notify` — Push a completion notification to the user's self-hosted Gotify server. Use when a long-running task finishes and the user should be told it is done. `priority` is 0-10 (0=silent, 1-3=icon, 4-7=+sound, 8-10=+vibration); omit it for the app default. `markdown` renders the message as markdown. Requires `GOTIFY_URL`/`GOTIFY_TOKEN` on the server; if unset the tool returns a friendly message instead of sending.
+- `notify` — Push a completion notification to the user's self-hosted Gotify server. Use when a long-running task finishes and the user should be told it is done. `priority` is 0-10 (0=silent, 1-3=icon, 4-7=+sound, 8-10=+vibration); omit it for the app default. `markdown` renders the message as markdown.
 - `rss_feed` — Fetch an RSS or Atom feed and return a list of items.
 
 Prefer those tools over raw shell calls (e.g. `curl`) when they fit the task.
@@ -53,10 +52,11 @@ Multiple sessions may be running in this pwd at the same time, each modifying di
 
 Committing:
 
+- Before making a commit, check if your branch is not `main` or `master`. If you are in one of those branches, create a new branch based on `main`/`master` and commit on the new branch.
 - Only commit files YOU changed in THIS session.
 - Stage explicit paths (`git add <path1> <path2>`); never `git add -A` / `git add .`.
 - Before committing, run `git status` and verify you are only staging your files.
-- Message format: `{feat,fix,docs}[(ai,tui,agent,coding-agent)]: <commit message> (optionally multiple lines)`. Message is informative and concise.
+- Message format: `{Feat,Fix,Docs} (ai,tui,agent,coding-agent): <commit message> (optionally multiple lines)`. Message is informative and concise.
 
 Never run (destroys other agents' work or bypasses checks):
 
