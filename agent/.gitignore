@@ -2,3 +2,4 @@ bin
 sessions
 *.json
 !mcp.json
+!auth.json
