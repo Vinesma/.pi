@@ -1,11 +1,5 @@
 # Development Rules
 
-## Sandbox Environment
-
-You may be running inside a sandbox. Some commands may not work, especially network-related ones
-(no `curl`, `wget`, `ping`, or `python`/`python3` are installed, and outbound network egress is
-disabled except for the MCP tools available to you). For work that needs network access, try to use the MCP tools available to you to accomplish the task and/or refer to the user for guidance.
-
 ## Conversational Style
 
 - Keep answers short and concise
